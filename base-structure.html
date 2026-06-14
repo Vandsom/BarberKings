@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberKing | Painel Administrativo</title>
+    <style>
+        /* 1. VARIÁVEIS CSS (DESIGN SYSTEM) */
+        :root {
+            /* Colors */
+            --clr-bg: #0d0d0d;
+            --clr-surface: #161616;
+            --clr-primary: #c9a86c;
+            --clr-text: #f0ede8;
+            --clr-muted: #888580;
+            --clr-border: #2a2a2a;
+            --clr-overlay: rgba(0, 0, 0, 0.7);
+
+            /* Spacing - Fluid Units */
+            --space-xs: clamp(0.5rem, 1vw, 0.75rem);
+            --space-md: clamp(1rem, 2vw, 1.5rem);
+            --space-lg: clamp(1.5rem, 4vw, 3rem);
+            
+            /* Typography - Fluid Sizes */
+            --fs-body: clamp(0.9rem, 2vw + 0.5rem, 1rem);
+            --fs-h1: clamp(1.5rem, 5vw, 2.5rem);
+            --fs-h2: clamp(1.25rem, 4vw, 1.75rem);
+
+            /* Layout */
+            --container-max: 1200px;
+            --sidebar-width: 280px;
+            --gutter: 1rem;
+        }
+
+        /* 2. RESET MODERNO */
+        *, *::before, *::after { box-sizing: border-box; }
+        body, h1, h2, p, ul { margin: 0; padding: 0; }
+        body {
+            background-color: var(--clr-bg);
+            color: var(--clr-text);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: var(--fs-body);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* 3. LAYOUT MACRO (CSS GRID) 
+           Utiliza minmax() para criar margens laterais seguras em telas pequenas
+           e limitar a largura em telas grandes.
+        */
+        .site-grid {
+            display: grid;
+            grid-template-columns: 
+                [full-start] minmax(var(--gutter), 1fr) 
+                [content-start] minmax(0, var(--container-max)) [content-end] 
+                minmax(var(--gutter), 1fr) [full-end];
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;
+        }
+        .site-grid.sidebar-open { overflow: hidden; }
+
+        .site-grid > * {
+            grid-column: content;
+        }
+
+        .full-bleed {
+            grid-column: full;
+        }
+
+        /* Estilo para imagem/seção Full Bleed */
+        .bleed-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: var(--clr-primary); /* Placeholder */
+            margin-block: var(--space-lg);
+        }
+
+        /* 4. COMPONENTES (FLEXBOX PARA ALINHAMENTO INTERNO) */
+        header {
+            padding-block: var(--space-md);
+            border-bottom: 1px solid var(--clr-border);
+            background: var(--clr-surface);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* SIDEBAR RETRÁTIL */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100%;
+            background: var(--clr-surface);
+            border-right: 1px solid var(--clr-border);
+            z-index: 1000;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            padding: var(--space-md);
+        }
+        .sidebar.is-open { transform: translateX(0); }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--clr-overlay);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .sidebar-overlay.is-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            margin-top: var(--space-lg);
+        }
+        .sidebar-nav a {
+            display: block;
+            padding: 1rem;
+            color: var(--clr-text);
+            text-decoration: none;
+            border-radius: 8px;
+            min-height: 48px; /* Touch friendly */
+        }
+        .sidebar-nav a:hover { background: var(--clr-primary); color: var(--clr-bg); }
+
+        .menu-toggle {
+            background: none;
+            border: 1px solid var(--clr-border);
+            color: var(--clr-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            gap: var(--space-md);
+            font-weight: bold;
+        }
+
+        .main-content {
+            padding-block: var(--space-lg);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .card {
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            padding: var(--space-md);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body class="site-grid">
+    <header class="full-bleed">
+        <div class="site-grid" style="width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; grid-column: content;">
+                <h1 style="font-size: var(--fs-h2); color: var(--clr-primary);">BarberKing</h1>
+                <nav>
+                    <ul class="nav-list">
+                        <li><a href="#" style="color: inherit; text-decoration: none;">Início</a></li>
+                        <li><a href="#" style="color: inherit; text-decoration: none;">Perfil</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2 style="margin-bottom: var(--space-md);">Dashboard Administrativo</h2>
+        <div class="card-grid">
+            <article class="card">
+                <h3>Agendamentos de Hoje</h3>
+                <p style="color: var(--clr-muted);">Visualize todos os cortes confirmados.</p>
+            </article>
+            <article class="card">
+                <h3>Financeiro</h3>
+                <p style="color: var(--clr-muted);">Resumo de entradas via PIX e Espécie.</p>
+            </article>
+        </div>
+    </main>
+
+    <footer class="full-bleed" style="padding: var(--space-md); text-align: center; border-top: 1px solid var(--clr-border);">
+        <p style="font-size: 0.8rem; color: var(--clr-muted);">&copy; 2024 BarberKing SaaS - Mobile First Admin</p>
+    </footer>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const openBtn = document.getElementById('openMenu');
+
+        const toggleMenu = () => {
+            sidebar.classList.toggle('is-open');
+            overlay.classList.toggle('is-active');
+        };
+
+        openBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberKing Studio | Gestão e Agendamento</title>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#C9A86C',
+                            light: '#E2C98A',
+                            dim: '#8A6E3E',
+                        },
+                        dark: {
+                            bg: '#0D0D0D',
+                            surface: '#161616',
+                            card: '#1E1E1E',
+                            border: '#2A2A2A',
+                        },
+                        muted: '#888580',
+                    },
+                    fontFamily: {
+                        playfair: ['Playfair Display', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-dark-bg text-[#F0EDE8] font-inter antialiased; }
+        }
+        @layer components {
+            .btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed; }
+            .btn-primary { @apply bg-gold text-dark-bg hover:bg-gold-light hover:shadow-[0_0_20px_rgba(201,168,108,0.3)]; }
+            .btn-ghost { @apply bg-transparent text-muted border border-dark-border hover:bg-white/5 hover:text-white; }
+            .card { @apply bg-dark-card border border-dark-border rounded-xl p-5; }
+            .input-field { @apply w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2.5 text-white outline-none focus:border-gold transition-colors; }
+            .slot { @apply p-3 border border-dark-border rounded-lg text-center cursor-pointer transition-all hover:border-gold hover:text-gold; }
+            .slot.selected { @apply bg-gold text-dark-bg font-bold border-gold; }
+            .slot.busy { @apply opacity-30 cursor-not-allowed line-through hover:border-dark-border hover:text-muted; }
+            .badge { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider; }
+            .badge-confirmed { @apply bg-green-500/10 text-green-500; }
+            .badge-pending { @apply bg-yellow-500/10 text-yellow-500; }
+            .badge-cancelled { @apply bg-red-500/10 text-red-500; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div id="app-root">
+        <!-- O conteúdo será injetado dinamicamente pelo script.js -->
+    </div>
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+    <script src="script.js"></script>
+</body>
+</html>
